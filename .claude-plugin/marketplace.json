@@ -1,0 +1,5 @@
+{
+  "name": "context-counter",
+  "owner": { "name": "andi" },
+  "plugins": [{ "name": "context-counter", "source": "./" }]
+}
