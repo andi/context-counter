@@ -31,14 +31,14 @@ export const register: Register = on => {
     const pct = c?.percent ?? 0
     const color = pct >= 80 ? 'error' : pct >= 60 ? 'warning' : 'success'
     const label = c ? `Context ${pct}% · ${k(c.tokens ?? 0)} / ${k(c.window)}` : 'Context –'
-    const isTerm = e.surface === 'terminal'
+    const filled = Math.round(pct / 10)
+    const bar = '▰'.repeat(filled) + '▱'.repeat(10 - filled)
+    const size = e.surface === 'terminal' ? undefined : 'footnote'
 
     return (
-      <Box flexDirection="row" gap="sm" alignItems="center">
-        <Text dimColor>{label}</Text>
-        <Box backgroundColor={isTerm ? 'userMessageBackground' : 'promptBorder'} height={isTerm ? 1 : 0.3} width={20}>
-          <Box backgroundColor={color} height={isTerm ? 1 : 0.3} width={`${Math.max(pct, 1)}%`} />
-        </Box>
+      <Box flexDirection="row" gap="xs">
+        <Text dimColor size={size}>{label}</Text>
+        <Text color={color} size={size}>{bar}</Text>
       </Box>
     )
   })
