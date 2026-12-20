@@ -24,7 +24,8 @@ export const register: Register = on => {
   })
 
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
-    if (e.props.hasSurvey) return next(e)
+    // The terminal already shows the context usage in its status line.
+    if (e.surface === 'terminal' || e.props.hasSurvey) return next(e)
     const c = await read($, ctx)
 
     const { Box, Text } = $.ui.resolve(e)
@@ -33,12 +34,11 @@ export const register: Register = on => {
     const label = c ? `Context ${pct}% · ${k(c.tokens ?? 0)} / ${k(c.window)}` : 'Context –'
     const filled = Math.round(pct / 10)
     const bar = '▰'.repeat(filled) + '▱'.repeat(10 - filled)
-    const size = e.surface === 'terminal' ? undefined : 'footnote'
 
     return (
       <Box flexDirection="row" gap="xs">
-        <Text dimColor size={size}>{label}</Text>
-        <Text color={color} size={size}>{bar}</Text>
+        <Text dimColor size="footnote">{label}</Text>
+        <Text color={color} size="footnote">{bar}</Text>
       </Box>
     )
   })
